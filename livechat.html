@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Event</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            color: #333;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav .menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        nav .download-btn {
+            background: #25d366;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        /* Center Logo + Button */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            background: linear-gradient(90deg, purple, blue, pink);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero button {
+            background: #25d366;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .hero button:hover {
+            background: #128c7e;
+        }
+
+        .hero p {
+            margin-top: 20px;
+        }
+
+        .hero a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        /* Media Query */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav .menu {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 10px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="menu">
+            <a href="#">Features</a>
+            <a href="#">Privacy</a>
+            <a href="#">Help Center</a>
+            <a href="#">Blog</a>
+            <a href="#">For Business</a>
+            <a href="#">Apps</a>
+        </div>
+        <a href="#" class="download-btn">Download</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>One Event</h1>
+        <button id="chatBtn">Continue With Chat</button>
+        <p>Don’t have WhatsApp yet? <a href="#">Download</a></p>
+    </div>
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="index.html" class="home-button">Return to Homepage</a>
+    </div>
+    <script>
+        // JavaScript interactivity
+        document.getElementById("chatBtn").addEventListener("click", () => {
+            alert("Redirecting to chat...");
+            // Example redirect
+            window.location.href = "https://web.whatsapp.com/";
+        });
+    </script>
+
+</body>
+
+</html>

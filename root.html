@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Event</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #000;
+            /* black background outside wrapper */
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+            /* optional glow effect */
+        }
+
+        /* Header with 3 zones: logo, nav, hamburger */
+        header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            /* left, center, right */
+            align-items: center;
+            padding: 12px 20px;
+            border-bottom: 1px solid #ddd;
+            background: #fff;
+        }
+
+        .logo {
+            font-family: cursive;
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #007bff, #ff4081);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            justify-self: start;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+            -webkit-text-fill-color: initial;
+        }
+
+        nav {
+            justify-self: center;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: x-large;
+        }
+
+        nav a.active {
+            border-bottom: 2px solid #333;
+        }
+
+        .hamburger {
+            justify-self: end;
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            height: 3px;
+            width: 25px;
+            background: #333;
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                flex-direction: column;
+                background: #f9f9f9;
+                position: absolute;
+                top: 60px;
+                right: 20px;
+                width: 220px;
+                padding: 10px;
+                border: 1px solid #ddd;
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        .main-footer {
+            background-color: #fff;
+            padding: 60px 20px 20px;
+            border-top: 1px solid #eee;
+            font-family: sans-serif;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+            /* Matches the spacing in screenshot */
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #ff4081;
+        }
+
+        /* Brand & Social Styles */
+        .brand-col .logo {
+            margin-bottom: 40px;
+        }
+
+        .social-wrapper p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #000;
+            font-size: 20px;
+        }
+
+        /* Newsletter/Live Chat */
+        .footer-col p {
+            font-size: 15px;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .live-chat-btn {
+            background: transparent;
+            border: 1px solid #ccc;
+            padding: 10px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .live-chat-btn:hover {
+            background: #f5f5f5;
+            border-color: #999;
+        }
+
+        /* Bottom Copyright */
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .footer-bottom a {
+            color: #000;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* --- Media Queries --- */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            .brand-col .logo {
+                justify-self: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <header>
+            <div class="logo">One<span>Event</span></div>
+            <nav id="nav">
+                <a href="#" class="active">Home</a>
+                <a href="#">Venue</a>
+                <a href="#">Suppliers</a>
+                <a href="#">Media</a>
+                <a href="#">About</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Login</a>
+                <a href="#">Sign Up</a>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </header>
+        <!-----------footer-->
+        <!-----------footer-->
+        <!-----------footer-->
+        <!-----------footer-->
+        <!-----------footer-->
+        <footer class="main-footer">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <div class="logo">One<span>Event</span></div>
+                    <div class="social-wrapper">
+                        <p>Social Media</p>
+                        <div class="social-icons">
+                            <a href="#">&#10214;</a> <a href="#">&#10215;</a> <a href="#">&#10216;</a> <a
+                                href="#">&#10217;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Venues</h3>
+                    <ul>
+                        <li><a href="#">Chennai</a></li>
+                        <li><a href="#">Mumbai</a></li>
+                        <li><a href="#">Dubai</a></li>
+                        <li><a href="#">Delhi</a></li>
+                        <li><a href="#">Madurai</a></li>
+                        <li><a href="#">Kanniyakumari</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Suppliers</h3>
+                    <ul>
+                        <li><a href="#">Photographers</a></li>
+                        <li><a href="#">Decorators</a></li>
+                        <li><a href="#">Venues Planner</a></li>
+                        <li><a href="#">Choreographers</a></li>
+                        <li><a href="#">Designers</a></li>
+                        <li><a href="#">Makeup Artists</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe To Get Latest Media Updates</p>
+                    <button class="live-chat-btn">Live Chat</button>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Made wit love by <a href="#">thecreation.design</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        //home nvabr
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('show');
+        });
+
+        //footer
+        document.querySelector('.live-chat-btn').addEventListener('click', () => {
+            alert("Connecting you to a representative...");
+            // You would typically initialize a chat plugin here like Tawk.to or Intercom
+        });
+    </script>
+</body>
+
+</html>

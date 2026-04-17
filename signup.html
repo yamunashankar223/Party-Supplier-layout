@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Signup</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* LEFT IMAGE SECTION */
+        .left {
+            flex: 1;
+            background: url('image/signup.jpg') no-repeat center/cover;
+            position: relative;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay-text {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .overlay-text h1 {
+            font-size: 32px;
+        }
+
+        .overlay-text span {
+            color: #6ec1e4;
+            font-weight: bold;
+        }
+
+        /* RIGHT FORM SECTION */
+        .right {
+            flex: 1;
+            background: #9c8f8f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-box {
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .form-box h2 {
+            margin-bottom: 10px;
+        }
+
+        .form-box p {
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #ddd;
+        }
+
+        .login {
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .login a {
+            color: blue;
+            text-decoration: none;
+        }
+
+        /* SUCCESS MESSAGE */
+        .success {
+            color: green;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* 📱 MEDIA QUERY */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .left {
+                height: 40vh;
+            }
+
+            .right {
+                height: 60vh;
+            }
+
+            .overlay-text h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- LEFT -->
+    <div class="left">
+        <div class="overlay-text">
+            <h1>We bring <span>dream weddings</span> to life!</h1>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+        <div class="form-box">
+            <h2>Sign Up</h2>
+            <p>Transform Your Dream Wedding</p>
+
+            <form id="signupForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+
+                <button type="submit">Sign Up</button>
+            </form>
+
+            <div class="success" id="successMsg">
+                ✅ Signup Successful!
+            </div>
+
+            <div class="login">
+                Already have an account? <a href="#">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript Validation + Success Message
+        document.getElementById("signupForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            if (name === "" || email === "" || password === "") {
+                alert("Please fill all fields");
+            } else {
+                document.getElementById("successMsg").style.display = "block";
+
+                // Optional: clear form
+                this.reset();
+            }
+            // Redirect after 2 seconds
+            setTimeout(() => {
+                window.location.href = "index.html";
+                // or use window.location.replace("index.html");
+            }, 2000);
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Event</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #000;
+            /* black background outside wrapper */
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+            /* optional glow effect */
+        }
+
+        /* Header with 3 zones: logo, nav, hamburger */
+        header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            /* left, center, right */
+            align-items: center;
+            padding: 12px 20px;
+            border-bottom: 1px solid #ddd;
+            background: #fff;
+        }
+
+        .logo {
+            font-family: cursive;
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #007bff, #ff4081);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            justify-self: start;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+            -webkit-text-fill-color: initial;
+        }
+
+        nav {
+            justify-self: center;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: x-large;
+        }
+
+        nav a.active {
+            border-bottom: 2px solid #333;
+        }
+
+        .hamburger {
+            justify-self: end;
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            height: 3px;
+            width: 25px;
+            background: #333;
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                flex-direction: column;
+                background: #f9f9f9;
+                position: absolute;
+                top: 60px;
+                right: 20px;
+                width: 220px;
+                padding: 10px;
+                border: 1px solid #ddd;
+            }
+
+            nav.show {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: url("image/contact2.jpg") no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            /* dark overlay */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero button {
+            background: #e63946;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            color: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .hero button:hover {
+            background: #b5171a;
+        }
+
+        /* Media Query for smaller screens */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .form-section,
+        .info-section {
+            flex: 1;
+            margin: 10px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #555;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #333;
+        }
+
+        /* Media Query for smaller screens */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+
+        /* --- contentfive --- */
+        /* --- contentfive --- */
+        /* --- contentfive --- */
+        /* --- contentfive --- */
+        .info-banner {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-container {
+            display: flex;
+            align-items: center;
+            border: 1px solid #333;
+            /* Thin dark border as seen in screenshot */
+            padding: 40px;
+            gap: 40px;
+            background-color: #f9f9f9;
+            /* Slight off-white background */
+        }
+
+        .info-image {
+            flex: 1;
+        }
+
+        .info-image img {
+            width: 100%;
+            max-width: 400px;
+            /* Limits image size on desktop */
+            display: block;
+        }
+
+        .info-text {
+            flex: 1.5;
+            text-align: left;
+        }
+
+        .info-text h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .info-text p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .view-btn {
+            background: linear-gradient(45deg, #ff4081, #007bff);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 60px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn:hover {
+            background-color: green yellow;
+        }
+
+        /* --- Media Query for Mobile --- */
+        @media (max-width: 768px) {
+            .info-container {
+                flex-direction: column;
+                /* Stacks image on top of text */
+                padding: 20px;
+                text-align: center;
+            }
+
+            .info-text {
+                text-align: center;
+            }
+
+            .info-image img {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+        }
+
+        .main-footer {
+            background-color: #fff;
+            padding: 60px 20px 20px;
+            border-top: 1px solid #eee;
+            font-family: sans-serif;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+            /* Matches the spacing in screenshot */
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #ff4081;
+        }
+
+        /* Brand & Social Styles */
+        .brand-col .logo {
+            margin-bottom: 40px;
+        }
+
+        .social-wrapper p {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: #000;
+            font-size: 20px;
+        }
+
+        /* Newsletter/Live Chat */
+        .footer-col p {
+            font-size: 15px;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        /* Fixed Live Chat Button CSS */
+        .live-chat-btn {
+            background: yellowgreen;
+            border: 3px solid hwb(138 4% 13%);
+            padding: 10px 25px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            color: #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ON State - This is the highlight color */
+        .live-chat-btn.active {
+            background: #4CAF50 !important;
+            /* Forces the green color */
+            color: white !important;
+            border-color: #4CAF50;
+            box-shadow: 0 0 10px #4CAF50;
+        }
+
+        /* Fixed the broken media queries below */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        /* Bottom Copyright */
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .footer-bottom a {
+            color: #000;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* --- Media Queries --- */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+
+            .brand-col .logo {
+                justify-self: center;
+            }
+        }
+
+        .highlight {
+            background: rgb(5, 240, 240);
+            color: black !important;
+            border-radius: 5px;
+            padding: 5px 8px;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <header>
+            <div class="logo">One<span>Event</span></div>
+            <nav id="nav">
+                <a href="index.html">Home</a>
+                <a href="venue.html">Venue</a>
+                <a href="supplier.html">Suppliers</a>
+                <a href="media.html">Media</a>
+                <a href="about.html">About</a>
+                <a href="contactus.html" class="active">Contact Us</a>
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </header>
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>We Bring Dream Weddings to Life!</h1>
+                <p>Celebrate love, culture, and tradition with us.</p>
+                <button id="exploreBtn">Explore More</button>
+            </div>
+        </div>
+
+
+        <div class="container">
+            <!-- Contact Form -->
+            <div class="form-section">
+                <h2>Say Hello!</h2>
+                <form id="contactForm">
+                    <input type="text" id="name" placeholder="Full Name" required>
+                    <input type="tel" id="phone" placeholder="Contact Number" required>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                    <textarea id="message" placeholder="Message" rows="4" required></textarea>
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+
+            <!-- Info Section -->
+            <div class="info-section">
+                <h2>Contact Info</h2>
+                <p><strong>Vendors:</strong> partnerships@company.com</p>
+                <p>f you are a registered vendor or a business looking to promote your brand on our portal, please send
+                    in
+                    your queries at vendors@comany.com
+
+                    <strong>Vendors:</strong> vendors@company.com
+                </p>
+                <p><strong>Marketing Marketing Collaborations
+                        :</strong> partnerships@company.com</p>
+                <p>
+                    <Company Name> features wedding across cultures, styles and budgets. To submit your wedding, kindly
+                        email us 15-20 photos at submissions@comany.com
+
+                        <strong>Wedding Submissions
+                        </strong> submissions@company.com
+                </p>
+                <p><strong>Careers:</strong> hr@company.com</p>
+                <p>We are a team of passionate young minds looking to reinvent the wedding space. Please check our
+                    careers
+                    page for current openings and email us at hr@comany.com
+                </p>
+                <p><strong>Customers:</strong> info@company.com</p>
+                <p>We love to hear from our precious users. For any feedback or queries simply write in to
+                    info@comany.com
+                </p>
+            </div>
+        </div>
+        <!-----------content five------>
+        <!-----------content five------>
+        <!-----------content five------>
+        <!-----------content five------>
+        <!-----------content five------>
+
+        <section class="info-banner">
+            <div class="info-container">
+                <div class="info-image">
+                    <img src="image/contact.jpg" alt="Wedding traditions">
+                </div>
+                <div class="info-text">
+                    <h2>Yours Dreams, Our Dreams...</h2>
+                    <p>The "best" wedding photography style is subjective and depends on the couple's preferences.</p>
+                    <button class="view-btn">View</button>
+                </div>
+            </div>
+            <!-----------footer-->
+            <!-----------footer-->
+            <!-----------footer-->
+            <!-----------footer-->
+            <!-----------footer-->
+            <footer class="main-footer">
+                <div class="footer-grid">
+                    <div class="footer-col brand-col">
+                        <div class="logo">One<span>Event</span></div>
+                        <div class="social-wrapper">
+                            <p>Social Media</p>
+                            <div class="social-icons">
+                                <a href="#">&#10214;</a> <a href="#">&#10215;</a> <a href="#">&#10216;</a> <a
+                                    href="#">&#10217;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Venues</h3>
+                        <ul>
+                            <li><a href="#">Chennai</a></li>
+                            <li><a href="#">Mumbai</a></li>
+                            <li><a href="#">Dubai</a></li>
+                            <li><a href="#">Delhi</a></li>
+                            <li><a href="#">Madurai</a></li>
+                            <li><a href="#">Kanniyakumari</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Suppliers</h3>
+                        <ul>
+                            <li><a href="#">Photographers</a></li>
+                            <li><a href="#">Decorators</a></li>
+                            <li><a href="#">Venues Planner</a></li>
+                            <li><a href="#">Choreographers</a></li>
+                            <li><a href="#">Designers</a></li>
+                            <li><a href="#">Makeup Artists</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms & Conditions</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Newsletter</h3>
+                        <p>Subscribe To Get Latest Media Updates</p>
+                        <a href="livechat.html">
+                            <button class="live-chat-btn" id="chatBtn">Live Chat</button>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>Made wit love by <a href="#">thecreation.design</a></p>
+                </div>
+            </footer>
+    </div>
+
+    <script>
+        //home nvabr
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('show');
+        });
+
+        //footer
+        document.querySelector('.live-chat-btn').addEventListener('click', () => {
+            alert("Connecting you to a representative...");
+            // You would typically initialize a chat plugin here like Tawk.to or Intercom
+        });
+
+
+        // Simple JavaScript validation + feedback
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("Thank you! Your message has been submitted.");
+            this.reset();
+        });
+
+
+
+        //heroimg java
+
+        // Simple JavaScript interactivity
+        document.getElementById("exploreBtn").addEventListener("click", () => {
+            alert("Redirecting to our wedding gallery...");
+            // Example redirect
+            window.location.href = "#gallery";
+        });
+
+
+        // Footer Live Chat Logic
+        const chatBtn = document.getElementById('chatBtn');
+
+        chatBtn.addEventListener('click', function (e) {
+            // Prevent immediate navigation so we can see the highlight
+            e.preventDefault();
+
+            // Toggle the active class for the highlight effect
+            this.classList.toggle('active');
+
+            alert("Connecting you to a representative...");
+
+            // Optional: Redirect after a short delay to show the effect
+            setTimeout(() => {
+                window.location.href = "livechat.html";
+            }, 500);
+        });
+        const links = document.querySelectorAll("#nav a");
+        const logo = document.querySelector(".logo");
+
+        // Highlight function
+        function highlightAll() {
+            links.forEach(link => link.classList.add("highlight"));
+            logo.classList.add("highlight");
+
+            setTimeout(() => {
+                links.forEach(link => link.classList.remove("highlight"));
+                logo.classList.remove("highlight");
+            }, 800);
+        }
+
+        // Click anywhere EXCEPT navbar itself (optional improvement)
+        document.addEventListener("click", function (e) {
+            if (!e.target.closest("header")) {
+                highlightAll();
+            }
+        });
+    </script>
+</body>
+
+</html>
